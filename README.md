@@ -70,3 +70,10 @@ Streamlit Dashboard
 ### Access Review Recommendations
 
 ![Access Review Recommendations](docs/screenshots/03_access_recommendations.png)
+
+## Submission Deliverables
+
+- [Final PDF Report](deliverables/GitHub_Organization_Security_Access_Hygiene_Report.pdf)
+- [Technical Write-up](docs/technical_writeup.md)
+- [Execution & Results Report](docs/execution_results.md)
+- [Dashboard Screenshots](docs/screenshots/)
