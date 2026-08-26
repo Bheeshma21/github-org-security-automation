@@ -56,3 +56,17 @@ SQLite Database
         |
         v
 Streamlit Dashboard
+
+## Dashboard Results
+
+### Executive Security Summary
+
+![Executive Security Summary](docs/screenshots/01_security_summary.png)
+
+### Security Advisory Analysis
+
+![Security Advisory Analysis](docs/screenshots/02_security_advisories.png)
+
+### Access Review Recommendations
+
+![Access Review Recommendations](docs/screenshots/03_access_recommendations.png)
