@@ -48,3 +48,44 @@ The GitHub client also inspects `X-RateLimit-Remaining` and `X-RateLimit-Reset`.
 For a production deployment, I would replace mock data with a GitHub App or organization-approved token with the required security permissions, add structured logging and retry/backoff handling, parallelize safe repository scans while respecting rate limits, support team-based and outside-collaborator access more deeply, store historical contribution trends, and deploy the dashboard behind authentication.
 
 The current implementation focuses on correctness, safe access recommendations, idempotency, API-aware execution, and a dashboard that a security lead can review quickly.
+
+## Automation Challenges
+
+The main challenge was GitHub API permission restrictions. The Dependabot alerts and collaborator endpoints returned `403 Forbidden` for the test organization. Instead of hiding this limitation, the automation attempts the live API first and then falls back to clearly labeled mock data where access is impractical.
+
+Another challenge was handling empty repositories. GitHub returned `409 Conflict` for commit-history requests on empty repositories. This was handled explicitly and recorded as `EMPTY_REPO` so the full workflow could continue safely.
+
+API rate limits were also considered. The GitHub client checks the remaining request quota and reset time and pauses when the request budget becomes low.
+
+## Features Built on Top of Existing Tools
+
+The solution adds several features beyond simply calling GitHub APIs:
+
+- Idempotent SQLite persistence using UPSERT logic
+- Scan-run audit history
+- Contribution scoring from multiple activity signals
+- Human-safe access recommendation rules
+- Organization-owner protection
+- Edge-case handling for bots, admins, forks, archived repositories, new repositories, single-contributor repositories, and empty repositories
+- Automatic live/mock source labeling
+- A security-focused Streamlit dashboard
+- One-command orchestration through `python -m app.main`
+
+A future production improvement would be to add historical trend analysis so security leads could see whether repository risk and access hygiene are improving or degrading over time.
+
+## AI / LLM Usage
+
+An AI coding assistant was used during development to help structure the Python modules, suggest GitHub REST API integration patterns, review implementation logic, and assist with documentation.
+
+AI-generated suggestions were not treated as automatically correct. Outputs were verified by running the code against the test GitHub organization and checking actual API responses.
+
+Examples where AI output required verification or adjustment included:
+
+- GitHub token permissions for Dependabot alerts
+- `403 Forbidden` responses from restricted GitHub APIs
+- Handling `409 Conflict` for empty repositories
+- Streamlit API changes such as replacing deprecated `use_container_width`
+- Ensuring organization owners could never receive removal suggestions
+- Confirming idempotency through repeated full automation runs
+
+The final implementation decisions were based on observed runtime behavior and the assignment requirements rather than relying only on AI-generated code.
